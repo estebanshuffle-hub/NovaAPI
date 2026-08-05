@@ -1,8 +1,10 @@
 from fastapi import Depends, FastAPI, HTTPException, status
 from sqlalchemy.orm import Session
-
-from app import crud, models, schemas
-from app.database import engine, get_db
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from fastapi import Request
+from . import crud, models, schemas
+from .database import engine, get_db
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -12,11 +14,16 @@ app = FastAPI(
     version="1.0.0"
 )
 
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+templates = Jinja2Templates(directory="app/templates")
 
 @app.get("/")
-def home():
-    return {"message": "Bienvenido a NovaAPI"}
-
+def home(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html"
+    )
 
 @app.get("/users", response_model=list[schemas.UserResponse])
 def list_users(db: Session = Depends(get_db)):

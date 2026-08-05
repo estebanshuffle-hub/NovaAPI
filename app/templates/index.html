@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaAPI | Gestión de usuarios</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='/styles.css') }}"
+    >
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <span class="brand-badge">N</span>
+            <div>
+                <h1>NovaAPI</h1>
+                <p>Panel de gestión de usuarios</p>
+            </div>
+        </div>
+
+        <a href="/docs" target="_blank" class="docs-button">
+            Ver Swagger
+        </a>
+    </header>
+
+    <main class="container">
+
+        <section class="stats">
+            <article class="stat-card">
+                <span>Total de usuarios</span>
+                <strong id="total-users">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Usuarios activos</span>
+                <strong id="active-users">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Estado de la API</span>
+                <strong class="status-online">En línea</strong>
+            </article>
+        </section>
+
+        <section class="content-grid">
+
+            <article class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 id="form-title">Registrar usuario</h2>
+                        <p>Completa los datos para crear un usuario.</p>
+                    </div>
+                </div>
+
+                <form id="user-form">
+                    <input type="hidden" id="user-id">
+
+                    <div class="form-group">
+                        <label for="name">Nombre</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Ejemplo: Jorge"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="jorge@correo.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Edad</label>
+                        <input
+                            type="number"
+                            id="age"
+                            placeholder="25"
+                            min="18"
+                            max="120"
+                            required
+                        >
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="active" checked>
+                        <label for="active">Usuario activo</label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            Guardar usuario
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-button"
+                            class="secondary-button hidden"
+                        >
+                            Cancelar edición
+                        </button>
+                    </div>
+
+                    <p id="form-message" class="form-message"></p>
+                </form>
+            </article>
+
+            <article class="panel users-panel">
+                <div class="panel-header users-header">
+                    <div>
+                        <h2>Usuarios registrados</h2>
+                        <p>Consulta, modifica o elimina usuarios.</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="search"
+                        placeholder="Buscar usuario..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Edad</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="users-table"></tbody>
+                    </table>
+                </div>
+
+                <div id="empty-state" class="empty-state hidden">
+                    No hay usuarios registrados.
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', path='/app.js') }}"></script>
+</body>
+</html>
