@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+novaapi.db
+.env
+.vscode/
